@@ -280,7 +280,8 @@
         grantId: g.id, grantDate: g.date, start, end, required, done, planned, short,
         shortAfterPlan: Math.max(0, required - done - planned),
         daysLeft: diffDays(today, end),
-        state: short <= EPS ? 'ok' : end < today ? 'failed' : 'open',
+        // アプリで記録を始める前に終わった期間は、取得が足りなくても「未達」にせず「記録なし」にする
+        state: short <= EPS ? 'ok' : (staff.recordStart && end < staff.recordStart && end < today) ? 'norecord' : end < today ? 'failed' : 'open',
       });
     }
     return list.sort((a, b) => a.start.localeCompare(b.start));

@@ -274,7 +274,8 @@
       sel(['employment', '雇用区分'], g.employment || '正社員', ['正社員', 'パート']) +
       field('入社日', 'hireDate', g.hireDate || '', 'date', 'required') +
       '<div><label class="f">有給初回付与日<input name="firstGrantDate" type="date" value="' + esc(g.firstGrantDate || '') + '"' + (locked ? ' readonly' : '') + ' required></label>' + (locked ? '<span class="hint">付与履歴があるため変更できません</span>' : '<button type="button" class="btn sm" data-act="fill-first">入社日＋6か月を入れる</button>') + '</div>' +
-      sel(['status', '在籍状況'], g.status || '在籍', ['在籍', '休職', '退職']) + field('退職日（退職のとき）', 'retireDate', g.retireDate || '', 'date') + '</div>' +
+      sel(['status', '在籍状況'], g.status || '在籍', ['在籍', '休職', '退職']) + field('退職日（退職のとき）', 'retireDate', g.retireDate || '', 'date') +
+      '<div>' + field('記録開始日（このアプリで取得の記録を始めた日）', 'recordStart', s ? (s.recordStart || '') : TODAY, 'date') + '<span class="hint">この日より前に終わった期間は、年5日の取得が足りなくても「未達」にせず「記録なし」と表示します。過去の取得を全部入力したときは、空欄にしてください。</span></div></div>' +
       '<h3>勤務条件' + (s ? '（現在）' : '') + '</h3>' +
       (s ? '<p class="hint">勤務日数・時間を変えたときは、下の「変更日」を入れてください。以前の条件は履歴として残り、付与日ごとにその時点の条件で計算します。</p>' : '') +
       '<div class="grid c3">' + field('週所定労働日数（日）', 'weeklyDays', c.weeklyDays, 'number', 'step="0.5" min="0"') + field('年間所定労働日数（日・必要なとき）', 'annualDays', c.annualDays, 'number', 'min="0"') +
@@ -346,7 +347,7 @@
     if (cw.mismatch && !(await confirmDlg('勤務条件の確認', esc(cw.mismatch) + '<br>このまま保存しますか？（付与日数は、週所定労働日数・週所定労働時間をもとに計算されます）', 'このまま保存'))) return;
 
     if (!s) {
-      const ns = { id: Y.uid(), code, name, employment: f.employment, hireDate: f.hireDate, firstGrantDate: f.firstGrantDate, status: f.status, retireDate: f.retireDate || '', memo: f.memo || '', conditions: [Object.assign({ from: f.hireDate }, cond)], grants: [], usages: [], attendance: {} };
+      const ns = { id: Y.uid(), code, name, employment: f.employment, hireDate: f.hireDate, firstGrantDate: f.firstGrantDate, status: f.status, retireDate: f.retireDate || '', recordStart: f.recordStart || '', memo: f.memo || '', conditions: [Object.assign({ from: f.hireDate }, cond)], grants: [], usages: [], attendance: {} };
       db.staff.push(ns);
       const created = Y.processGrants(ns, TODAY);
       log('スタッフ登録', ns, '雇用区分：' + ns.employment + '／入社日：' + ns.hireDate + '／初回付与日：' + ns.firstGrantDate);
@@ -367,7 +368,8 @@
       if (same) Object.assign(same, cond); else s.conditions.push(Object.assign({ from: f.changeDate }, cond));
       log('勤務条件の変更', s, fd(f.changeDate) + ' から：週' + (cond.weeklyDays || '—') + '日／週' + (cond.weeklyHours || '—') + '時間／1日' + (cond.dailyHours || '—') + '時間');
     }
-    Object.assign(s, { code, name, employment: f.employment, hireDate: f.hireDate, status: f.status, retireDate: f.retireDate || '', memo: f.memo || '' });
+    if ((s.recordStart || '') !== (f.recordStart || '')) log('記録開始日の変更', s, (s.recordStart || '（なし）') + ' → ' + (f.recordStart || '（なし）'));
+    Object.assign(s, { code, name, employment: f.employment, hireDate: f.hireDate, status: f.status, retireDate: f.retireDate || '', recordStart: f.recordStart || '', memo: f.memo || '' });
     if (!(s.grants || []).some((x) => x.idx !== null && x.idx !== undefined)) s.firstGrantDate = f.firstGrantDate;
     if (before !== JSON.stringify([s.code, s.name, s.employment, s.hireDate, s.status, s.retireDate, s.memo])) log('基本情報の変更', s, '');
     (s.grants || []).forEach((g) => { if (g.status === 'pending' && Y.reevaluateGrant(s, g)) log('付与の再判定', s, fd(g.date) + ' → ' + g.status); });
@@ -461,7 +463,7 @@
   function tabObligation(s) {
     const a = analysis(s);
     const trs = a.obligations.slice().reverse().map((p) => {
-      const st = p.state === 'ok' ? '<span class="tag ok">達成</span>' : p.state === 'failed' ? '<span class="tag danger">未達（期間終了）</span>' : '<span class="tag warn">取得中</span>';
+      const st = p.state === 'ok' ? '<span class="tag ok">達成</span>' : p.state === 'norecord' ? '<span class="tag">記録なし（アプリ導入前）</span>' : p.state === 'failed' ? '<span class="tag danger">未達（期間終了）</span>' : '<span class="tag warn">取得中</span>';
       return '<tr><td>' + fd(p.start) + '〜' + fd(p.end) + '</td><td>' + p.required + '日</td><td>' + round1(p.done) + '日</td><td>' + (p.planned ? round1(p.planned) + '日' : '—') + '</td><td>' + (p.short > 0 ? '<strong>' + round1(p.short) + '日</strong>' : '—') + '</td><td>' + st + '</td>' +
         '<td>' + (p.state === 'open' ? 'あと' + p.daysLeft + '日' : '') + '</td>' + (state.isAdmin ? '<td><button class="btn sm" data-act="obl-edit" data-sid="' + s.id + '" data-id="' + p.grantId + '">期間・日数の調整</button></td>' : '') + '</tr>';
     }).join('');
@@ -624,6 +626,7 @@
         '<li><strong>比例付与</strong>：週の勤務日数が少ない人に、日数に応じて付与する決まり。</li><li><strong>時間単位年休</strong>：1時間単位で取る有給。</li><li><strong>基準日</strong>：有給が付与される日。</li></ul>') +
       d('⑩ こんなときは？',
         '<ul><li><strong>入力できない（ボタンが押せない）</strong>：管理者パスワードが設定されている場合は、右上の「管理者ログイン」から入ってください。</li>' +
+        '<li><strong>「未達」や「記録なし」と出る</strong>：アプリを使い始める前の期間は、取得を入力していないため、「記録なし」と表示されます（スタッフの「記録開始日」で決まります）。実際の取得を入力した期間は、そのまま判定されます。</li>' +
         '<li><strong>データが空になった</strong>：別の端末やブラウザで開いていないか確認してください。バックアップがあれば戻せます。</li>' +
         '<li><strong>付与日数が思っていたのと違う</strong>：スタッフの画面の「付与履歴」の右端に、計算の根拠（勤続期間・通常か比例か）が出ます。勤務条件が合っているか確認してください。<br>間違っていた場合：「情報を編集」で勤務条件を直し、「入力の間違いを直す」にチェックを入れて保存 → 残高の画面に出る「まとめて計算し直す」を押すと、日数が直ります。</li>' +
         '<li><strong>法律の数字について</strong>：このアプリは、労働基準法の付与日数・2年の時効・年5日義務などに沿って計算しますが、個別の判断が必要な場合は、社会保険労務士などにご確認ください。</li></ul>') +
@@ -909,6 +912,13 @@
     }
   });
 
+  // ---------- 起動：記録開始日が未設定の人に、最初の取得日（なければ今日）を入れる ----------
+  db.staff.forEach((s) => {
+    if (s.recordStart !== undefined) return;
+    const dates = (s.usages || []).filter((u) => u.status === 'active').map((u) => u.date).sort();
+    s.recordStart = dates[0] || TODAY;
+    log('記録開始日を自動設定', s, fd(s.recordStart));
+  });
   // ---------- 起動：今日までに来ている定期付与を作る ----------
   db.staff.forEach((s) => { Y.processGrants(s, TODAY).forEach((g) => log('自動付与', s, fd(g.date) + ' ' + g.days + '日（' + (g.status === 'granted' ? '付与' : '保留') + '）')); });
   save();
