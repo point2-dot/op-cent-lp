@@ -1,0 +1,25 @@
+/* Tunetree 紹介ページ：アプリと同じ、紙とセージ・テラコッタの色 */
+:root{--paper:#F3ECDD;--sage:#8A9A7B;--terra:#B5573A;--navy:#2E3A4F;--sand:#E4D8C1}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--navy);font-family:-apple-system,"Hiragino Sans","Yu Gothic",system-ui,sans-serif;line-height:1.8}
+header,main,footer{max-width:760px;margin:0 auto;padding:0 20px}
+header{display:flex;justify-content:space-between;align-items:center;padding-top:20px}
+.logo{font-weight:800;font-size:1.4rem;color:var(--terra);text-decoration:none}
+.lang button{border:1px solid var(--sand);background:#fff8;border-radius:999px;padding:6px 14px;color:var(--navy);cursor:pointer;font-size:.85rem}
+.lang button[aria-pressed=true]{background:var(--terra);color:#fff;border-color:var(--terra)}
+.hero{text-align:center;padding:36px 0 12px}
+.hero h1{font-size:1.7rem;line-height:1.4;margin:0 0 12px}
+.hero p{margin:0 auto;max-width:34em;color:#2E3A4Fcc}
+.badge{display:inline-block;margin-top:18px;padding:8px 18px;border-radius:999px;background:var(--sand);font-size:.9rem}
+section{padding:26px 0}
+h2{font-size:1.25rem;margin:0 0 10px;color:var(--terra)}
+.card{background:#fff9;border:1px solid var(--sand);border-radius:20px;padding:20px;margin:14px 0}
+.card h3{margin:0 0 6px;font-size:1.05rem}
+.card p{margin:0}
+svg{width:100%;height:auto;display:block;border-radius:16px;background:var(--sand)}
+ul{padding-left:1.2em}
+a{color:var(--terra)}
+footer{padding:30px 20px 50px;font-size:.85rem;color:#2E3A4Faa;border-top:1px solid var(--sand);margin-top:30px}
+[lang=en]{display:none}
+html.en [lang=ja]{display:none}
+html.en [lang=en]{display:revert}

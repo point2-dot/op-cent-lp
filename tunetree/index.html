@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tunetree – 音楽のつながりと系譜をたどる / Explore how music connects</title>
+<meta name="description" content="好きなアーティストから、似たアーティストと、音楽ジャンルの系譜をたどれるアプリ。Explore similar artists and the family tree of music genres.">
+<link rel="stylesheet" href="style.css">
+<script src="lang.js"></script>
+</head>
+<body>
+<header>
+  <a class="logo" href="./">Tunetree</a>
+  <div class="lang"><button data-l="ja" aria-pressed="true">日本語</button> <button data-l="en" aria-pressed="false">English</button></div>
+</header>
+<main>
+  <section class="hero">
+    <h1 lang="ja">好きな音楽から、<br>つながりと系譜をたどる</h1>
+    <h1 lang="en">Follow your favorite music<br>to its connections and roots</h1>
+    <p lang="ja">Tunetree は、アーティストどうしのつながりと、音楽ジャンルの流れを、地図のように眺められるアプリです。次に聴きたい人を見つける、音楽の発見のための道具です。</p>
+    <p lang="en">Tunetree lets you browse how artists relate to one another and how music genres grew from each other, like looking at a map. A tool for discovering what to listen to next.</p>
+    <span class="badge" lang="ja">App Store 公開準備中</span>
+    <span class="badge" lang="en">Coming soon to the App Store</span>
+  </section>
+
+  <section aria-label="screens">
+    <svg viewBox="0 0 700 360" role="img" aria-label="Tunetree のイメージ図 / illustration">
+      <rect width="700" height="360" fill="#E4D8C1"/>
+      <g stroke="#B5573A" stroke-opacity=".55" stroke-width="2">
+        <line x1="190" y1="180" x2="90" y2="90"/><line x1="190" y1="180" x2="95" y2="270"/>
+        <line x1="190" y1="180" x2="300" y2="100"/><line x1="190" y1="180" x2="290" y2="270"/>
+      </g>
+      <circle cx="190" cy="180" r="34" fill="#B5573A"/>
+      <g fill="#8A9A7B"><circle cx="90" cy="90" r="22"/><circle cx="95" cy="270" r="22"/><circle cx="300" cy="100" r="22"/><circle cx="290" cy="270" r="22"/></g>
+      <text x="190" y="250" text-anchor="middle" font-size="15" fill="#2E3A4F" font-weight="700">Connections</text>
+      <g opacity=".9">
+        <ellipse cx="520" cy="95" rx="100" ry="50" fill="#7B5EA7" fill-opacity=".35"/>
+        <ellipse cx="450" cy="230" rx="80" ry="50" fill="#D65A5A" fill-opacity=".35"/>
+        <ellipse cx="590" cy="240" rx="80" ry="52" fill="#2A9D8F" fill-opacity=".35"/>
+      </g>
+      <g stroke="#2E3A4F" stroke-opacity=".35" stroke-width="2"><line x1="520" y1="95" x2="450" y2="230"/><line x1="520" y1="95" x2="590" y2="240"/></g>
+      <g fill="#2E3A4F"><circle cx="520" cy="95" r="5"/><circle cx="450" cy="230" r="5"/><circle cx="590" cy="240" r="5"/></g>
+      <text x="520" y="330" text-anchor="middle" font-size="15" fill="#2E3A4F" font-weight="700">Roots</text>
+    </svg>
+  </section>
+
+  <section>
+    <div class="card">
+      <h3 lang="ja">Connections　つながりをたどる</h3><h3 lang="en">Connections</h3>
+      <p lang="ja">アーティスト名を入れると、似ている人たちが、線でつながった図で現れます。気になる人をタップすると、その人が中心になって、つながりが広がります。中心をタップすると、その人の紹介が開きます。</p>
+      <p lang="en">Type an artist and see similar artists linked around them. Tap one to make it the new center and keep exploring. Tap the center to open its profile.</p>
+    </div>
+    <div class="card">
+      <h3 lang="ja">Roots　ジャンルの系譜を眺める</h3><h3 lang="en">Roots</h3>
+      <p lang="ja">音楽ジャンルが、色のついた霧の島として地図に並びます。縦は年代で、上が新しい時代です。拡大すると、そのジャンルの人たちが、それぞれの活動が始まった年のあたりに現れます。ジャンルをタップすると、その解説が開きます。</p>
+      <p lang="en">Music genres appear on a map as colored islands, with time running vertically (newer at the top). Zoom in to see artists placed near the year they started. Tap a genre to read about it.</p>
+    </div>
+    <div class="card">
+      <h3 lang="ja">日本語と英語に対応</h3><h3 lang="en">Japanese and English</h3>
+      <p lang="ja">画面も、人やジャンルの名前の表示も、日本語と英語で使えます。</p>
+      <p lang="en">The interface and the names of artists and genres are available in Japanese and English.</p>
+    </div>
+  </section>
+
+  <section id="affiliate">
+    <h2 lang="ja">Apple Music へのリンクについて</h2><h2 lang="en">About Apple Music links</h2>
+    <p lang="ja">Tunetree は、作品を聴けるように、Apple Music へのリンクを載せます。リンク先で登録や購入があった場合、Tunetree が Apple から紹介料を受け取ることがあります。アプリの利用料や、あなたが払う金額には、影響しません。利用者を個別に追いかける仕組みは、使いません。</p>
+    <p lang="en">Tunetree includes links to Apple Music so you can listen to the music you find. If you subscribe or purchase through a link, Tunetree may receive a referral fee from Apple. This does not change the price you pay, and Tunetree does not track individual users.</p>
+  </section>
+
+  <section>
+    <h2 lang="ja">データの出どころ</h2><h2 lang="en">Data sources</h2>
+    <ul>
+      <li>Wikipedia（<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>）— <span lang="ja">紹介文・カテゴリ</span><span lang="en">summaries and categories</span></li>
+      <li>Wikidata（<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>）— <span lang="ja">人物・ジャンルの情報</span><span lang="en">artist and genre data</span></li>
+      <li>MusicBrainz（CC0）— <span lang="ja">作品の一覧</span><span lang="en">discographies</span></li>
+      <li>ListenBrainz（CC0）— <span lang="ja">似ているアーティストの情報</span><span lang="en">similar-artist data</span></li>
+    </ul>
+    <p lang="ja">写真は、それぞれの提供元のライセンスに従って、出どころを表示しています。</p>
+    <p lang="en">Photos are shown with credit and under the license of each source.</p>
+  </section>
+
+  <section>
+    <h2 lang="ja">お問い合わせ</h2><h2 lang="en">Contact</h2>
+    <p lang="ja">お問い合わせ先：<a href="mailto:tonality.nisshin@gmail.com">tonality.nisshin@gmail.com</a></p>
+    <p lang="en">Contact: <a href="mailto:tonality.nisshin@gmail.com">tonality.nisshin@gmail.com</a></p>
+  </section>
+</main>
+<footer>
+  <p><a href="privacy.html" lang="ja">プライバシーポリシー</a><a href="privacy.html" lang="en">Privacy Policy</a></p>
+  <p lang="ja">Tunetree は個人が開発したアプリです。Apple Inc. とは提携しておらず、Apple が承認・後援するものでもありません。Apple、Apple Music、App Store は Apple Inc. の商標です。</p>
+  <p lang="en">Tunetree is developed independently and is not affiliated with, endorsed or sponsored by Apple Inc. Apple, Apple Music and App Store are trademarks of Apple Inc.</p>
+</footer>
+</body>
+</html>
